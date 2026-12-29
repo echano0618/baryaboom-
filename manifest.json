@@ -1,0 +1,17 @@
+{
+  "name": "Barya Boom!",
+  "short_name": "Barya Boom!",
+  "description": "Filipino community-inspired idle business tycoon across Luzon, Visayas, Mindanao, and rotating Fiestas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c3542",
+  "theme_color": "#1c3542",
+  "icons": [
+    {
+      "src": "assets/maleavatar.jpg",
+      "sizes": "160x160",
+      "type": "image/jpeg"
+    }
+  ]
+}

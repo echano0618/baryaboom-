@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Barya Boom! — Luzon, Visayas &amp; Mindanao Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f6c952' stroke='%231c3542' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%231c3542'%3E%E2%82%B1%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c3542">
+<link rel="stylesheet" href="styles.css?v=20261229-7">
+</head>
+<body>
+
+<header>
+  <div class="header-inner header-avatar-layout">
+    <div class="avatar-rank-wrap"><div class="brand-coin brand-avatar" title="Barya Boom!"><img src="assets/maleavatar.jpg" alt="Player Avatar" class="brand-avatar-img"></div><span class="avatar-rank-badge" id="avatarRankBadge">Lv 1</span></div>
+    <div class="header-right-stack">
+      <div class="rank-bar-wrap" id="rankBarWrap" title="Global Diskarte Rank: +5% profit across all islands per rank">
+        <div class="rank-bar-meta">
+          <span class="rb-title" id="rankTitleLbl">Lv 1 · Taga-Barangay</span>
+          <span class="rb-xp" id="rankXpLbl">0 / 50 XP</span>
+        </div>
+        <div class="rank-bar-track">
+          <div class="rank-bar-fill" id="rankBarFill"></div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="pill-btn hdr-mini-btn" id="rcStickers" data-rc-tab="stickers" title="Stickers & Balikbayan Box">
+          <span>📦</span> <span>Stickers</span>
+          <span class="rc-dot hidden" id="rcDotStickers"></span>
+        </button>
+        <button class="pill-btn hdr-mini-btn" id="rcTropeo" data-rc-tab="trophies" title="Tropeo & Lifetime Stats">
+          <span>🏆</span> <span>Tropeo</span>
+        </button>
+        <button class="pill-btn hdr-mini-btn" id="rcSettings" title="Settings & Save Backup">
+          <span>⚙️</span> <span>Settings</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Bottom-left HUD: Money Card + Shares Pill below -->
+  <div class="bottom-left-hud" id="bottomLeftHud">
+    <div class="cash-box hud-cash-box">
+      <div class="cash-main" id="cashDisplay">₱0</div>
+      <div class="cash-rate" id="rateDisplay">₱0 / sec</div>
+    </div>
+    <button class="pill-btn hud-shares-pill" id="puhunanPill" title="Open Puhunan prestige panel">
+      <span class="shares-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="#f6c952" stroke="#1c3542" stroke-width="1.8"/><path d="M6.5 15l3.5-3.5 3 2.5 4.5-5" stroke="#1c3542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 9h3v3" stroke="#1c3542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span id="puhunanPillText">0 Shares (+0%)</span>
+    </button>
+  </div>
+  <!-- Island Switcher & Cross-Island Synergies -->
+  <div class="island-bar">
+    <div class="island-pills" role="tablist" aria-label="Choose Philippine Island">
+      <button class="island-btn active" data-island="luzon">🏙️ Luzon</button>
+      <button class="island-btn" data-island="visayas">🏝️ Visayas</button>
+      <button class="island-btn" data-island="mindanao">🌾 Mindanao</button>
+      <button class="island-btn" data-island="festival"><span id="festNavLabel">🎄 Paskong Pinoy</span> <span class="fest-timer" id="festTimer">2d 14h</span></button>
+    </div>
+  </div>
+
+  <!-- Living Regional Skyline -->
+  <div class="skyline-wrap">
+    <canvas id="skyline"></canvas>
+    <div class="skyline-hud">
+      <div class="hud-tag" id="skylineStatus">Humble Barangay · 1/10 Built</div>
+    </div>
+  </div>
+
+  <!-- Tabs & Buy Mode -->
+  <div class="tabs-bar">
+    <div class="tabs" role="tablist" aria-label="Primary Navigation">
+      <button class="tab-btn active" data-tab="businesses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l2-6h14l2 6"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        <span>Shop</span>
+      </button>
+      <button class="tab-btn" data-tab="bantay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>
+        <span>Bantay</span>
+        <span class="badge-dot hidden" id="bantayDot">0</span>
+      </button>
+      <button class="tab-btn" data-tab="stickers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3L20 9.2l-4 3.9.9 5.5L12 16l-4.9 2.6.9-5.5-4-3.9 5.4-.9z"/></svg>
+        <span>Stickers</span>
+        <span class="badge-dot hidden" id="stickerDot">0</span>
+      </button>
+      <button class="tab-btn" data-tab="upgrades">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+        <span>Puhunan</span>
+        <span class="badge-dot hidden" id="upgradeDot">0</span>
+      </button>
+      <button class="tab-btn" data-tab="trophies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3"/></svg>
+        <span>Tropeo</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Festival Milestone Track (shown only on Festival tab) -->
+  <div class="event-track hidden" id="eventTrack">
+    <div class="event-track-head">
+      <div>
+        <div class="event-track-title" id="eventTrackTitle">🎄 Paskong Pinoy! Limited-Time Rewards Track</div>
+        <div class="event-track-sub" id="eventBadgeStatus">Earn event ₱ to unlock permanent bonuses for your main islands</div>
+      </div>
+      <button class="rotate-fest-btn" id="rotateFestBtn" title="Switch active rotating festival">⇄ Rotate Festival</button>
+    </div>
+    <div class="milestone-row" id="milestoneRow"></div>
+  </div>
+
+  <!-- Tab: Businesses -->
+  <section id="tab-businesses">
+    <div class="island-lock-card hidden" id="islandLockCard">
+      <div class="ilc-badge" id="ilcBadge">🔒 Island Locked</div>
+      <h3 class="ilc-title" id="ilcTitle">Visayas · Tourism &amp; Craft</h3>
+      <p class="ilc-perk" id="ilcPerk">Unlock to activate tourism synergy bonuses on Luzon!</p>
+      <div class="ilc-goals" id="ilcGoals"></div>
+      <button type="button" class="ilc-unlock-btn" id="ilcUnlockBtn" disabled>Complete Goals to Unlock</button>
+    </div>
+    <div class="biz-grid" id="bizGrid"></div>
+  </section>
+
+  <!-- Tab: Bantay Managers -->
+  <section id="tab-bantay" class="hidden">
+    <div class="section-heading" id="bantayHeading">Hire Bantay managers to automate payouts</div>
+    <div class="panel-grid" id="bantayGrid"></div>
+  </section>
+
+  <!-- Tab: Kultura Stickers -->
+  <section id="tab-stickers" class="hidden">
+    <div class="sticker-hero">
+      <div>
+        <div class="p-stat-label">Kultura Sticker Album</div>
+        <div class="p-stat-val" id="stickerCountVal">0 / 100 Collected</div>
+        <div class="sticker-bar-wrap"><div class="sticker-bar-fill" id="stickerBarFill" style="width:0%"></div></div>
+        <div style="font-size:12px; color:#cbd5e1; margin-top:6px;" id="stickerBonusSummary">Active Bonus: +0% Profit · +0% Speed</div>
+      </div>
+      <button class="box-btn" id="balikbayanBtn">📦 Open Balikbayan Box</button>
+    </div>
+    <div class="stk-filter-bar" id="stickerFilterBar"></div>
+    <div class="sticker-grid" id="stickerGrid"></div>
+  </section>
+
+  <!-- Tab: Upgrades & Puhunan -->
+  <section id="tab-upgrades" class="hidden">
+    <div class="prestige-hero">
+      <div class="prestige-stats">
+        <div>
+          <div class="p-stat-label" id="activeIslandShareLabel">Luzon Shares</div>
+          <div class="p-stat-val" id="activeSharesVal">0</div>
+        </div>
+        <div>
+          <div class="p-stat-label">Profit Bonus</div>
+          <div class="p-stat-val" id="shareBonusVal">+0%</div>
+        </div>
+        <div>
+          <div class="p-stat-label">Claim on Reset</div>
+          <div class="p-stat-val" id="claimableSharesVal">+0</div>
+        </div>
+        <div>
+          <div class="p-stat-label">Lifetime Earned</div>
+          <div class="p-stat-val" id="lifetimeVal">₱0</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="prestige-btn" id="prestigeBtn" disabled>Reset &amp; Claim Shares</button>
+        <button class="btn-ghost" id="hardResetBtn">Reset All Save</button>
+      </div>
+    </div>
+
+    <div class="section-heading" id="shareUpgHeading">Spend Shares — Permanent Puhunan Tree (Survives Resets)</div>
+    <div class="share-upg-grid" id="shareUpgradeGrid"></div>
+
+    <div class="section-heading" id="upgHeading">Business Multiplier Upgrades (×3 profit)</div>
+    <div class="panel-grid" id="upgradeGrid"></div>
+  </section>
+
+  <section id="tab-trophies" class="hidden">
+    <div class="trophy-hero">
+      <div class="trophy-hero-top">
+        <h3 class="trophy-hero-title">🏆 Lifetime Stats &amp; Tropeo</h3>
+        <span class="trophy-bonus-pill" id="trophyBonusPill">0 / 16 Badges · +0% Global Profit</span>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+    <div class="section-heading">Achievements (+2% Global Profit per Badge)</div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+    <p class="modal-copy" id="modalCopy"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn-danger" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="offlineModal">
+  <div class="modal-box">
+    <h3 class="modal-title">Welcome Back!</h3>
+    <p class="modal-sub" id="offlineSub">Your Bantay managers kept your businesses humming while you were away.</p>
+    <div class="welcome-total" id="offlineTotal">₱0</div>
+    <div class="welcome-list" id="offlineList"></div>
+    <div class="modal-actions">
+      <button class="btn-primary-gold" id="offlineClaimBtn">Claim Earnings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Guided Tour Overlay -->
+<div class="tour-overlay hidden" id="tourOverlay" aria-live="polite" role="dialog" aria-modal="true">
+  <div class="tour-backdrop-full" id="tourBackdropFull"></div>
+  <div class="tour-spot hidden" id="tourSpot"></div>
+  <div class="tour-card" id="tourCard">
+    <div class="tour-card-top">
+      <span class="tour-badge" id="tourStepBadge">Step 1 / 9</span>
+      <button type="button" class="tour-skip-btn" id="tourSkipBtn" aria-label="Skip Guided Tour">Skip ✕</button>
+    </div>
+    <div class="tour-head">
+      <span class="tour-ico" id="tourIco">🎉</span>
+      <h4 class="tour-title" id="tourTitle">Mabuhay!</h4>
+    </div>
+    <p class="tour-body" id="tourBody"></p>
+    <div class="tour-dots" id="tourDots"></div>
+    <div class="tour-actions">
+      <button type="button" class="tour-nav-btn tour-back-btn" id="tourBackBtn">← Back</button>
+      <button type="button" class="tour-nav-btn tour-next-btn" id="tourNextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="tradeModal">
+  <div class="modal-box modal-wide trade-modal-box">
+    <h3 class="modal-title">🌐 Global Trade Hub</h3>
+    <p class="modal-sub">Every Trade Credit gives <strong>+10% Global Speed</strong> across all islands. Spend credits below for instant warps, stickers, or permanent profit charters.</p>
+    <div class="trade-stat-grid">
+      <div class="trade-stat-tile">
+        <div class="ts-lbl">Trade Credits</div>
+        <div class="ts-val" id="tmCreditsVal">0</div>
+      </div>
+      <div class="trade-stat-tile">
+        <div class="ts-lbl">Speed Bonus</div>
+        <div class="ts-val" id="tmSpeedVal">+0%</div>
+      </div>
+      <div class="trade-stat-tile">
+        <div class="ts-lbl">Charter Profit</div>
+        <div class="ts-val" id="tmProfitVal">+0%</div>
+      </div>
+    </div>
+    <div class="trade-export-row">
+      <div>
+        <div class="te-title">🚢 Mindanao Export Shipment</div>
+        <div class="te-sub" id="tmExportSub">Own 250+ Mindanao units to start loading (+1 Credit / ~5m+).</div>
+      </div>
+      <button class="trade-act-btn" id="tmShipBtn" disabled>Loading…</button>
+    </div>
+    <div class="trade-shop-list">
+      <div class="trade-shop-item">
+        <div>
+          <div class="ts-item-name">⏩ 1-Hour Cash Warp</div>
+          <div class="ts-item-desc" id="tmWarpDesc">Collect 3,600s of active island auto-income (min ₱1K).</div>
+        </div>
+        <button class="trade-act-btn" id="tmBuyWarpBtn">🌐 1</button>
+      </div>
+      <div class="trade-shop-item">
+        <div>
+          <div class="ts-item-name">📦 Instant Balikbayan Box</div>
+          <div class="ts-item-desc">Unbox 1 random unowned sticker immediately (+40 XP).</div>
+        </div>
+        <button class="trade-act-btn" id="tmBuyBoxBtn">🌐 2</button>
+      </div>
+      <div class="trade-shop-item">
+        <div>
+          <div class="ts-item-name">📜 Global Export Charter</div>
+          <div class="ts-item-desc" id="tmCharterDesc">Permanent +25% profit across ALL islands &amp; festivals.</div>
+        </div>
+        <button class="trade-act-btn" id="tmBuyCharterBtn">🌐 5</button>
+      </div>
+    </div>
+    <div class="trade-earn-note">Earn more via <strong>Mindanao Exports</strong>, <strong>Festival ₱50K milestone</strong>, and the <strong>7-Day Balik-Tindahan Streak</strong>.</div>
+    <div class="modal-actions">
+      <button class="btn-primary-gold" id="tradeCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="streakModal">
+  <div class="modal-box modal-wide">
+    <h3 class="modal-title">🔥 Balik-Tindahan Streak</h3>
+    <p class="modal-sub" id="streakSub">Check in daily for bonus cash, Trade Credits, and free Balikbayan Boxes.</p>
+    <div class="streak-grid" id="streakGrid"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="streakCloseBtn">Close</button>
+      <button class="btn-primary-gold" id="streakClaimBtn">Claim Day 1</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="settingsModal">
+  <div class="modal-box modal-wide">
+    <h3 class="modal-title">⚙️ Settings &amp; Save Backup</h3>
+    <p class="modal-sub">Adjust gameplay speed, sound effects, or copy a save code to back up your archipelago.</p>
+    <div class="settings-section">
+      <div class="settings-section-title">Audio &amp; Speed</div>
+      <div class="settings-row">
+        <span>Sound Effects</span>
+        <button class="pill-btn" id="muteToggle">🔊 On</button>
+      </div>
+      <div class="settings-row">
+        <span>Background Music</span>
+        <button class="pill-btn" id="bgmToggle">🎵 On</button>
+      </div>
+      <div class="settings-row">
+        <span>Music Volume</span>
+        <input type="range" class="vol-slider" id="bgmVolSlider" min="0" max="100" value="35" aria-label="Background Music Volume">
+      </div>
+      <div class="settings-row">
+        <span>Prototype Test Speed</span>
+        <button class="pill-btn" id="speedToggle">1× Speed</button>
+      </div>
+      <div class="settings-row">
+        <span>Guided Tour</span>
+        <button type="button" class="pill-btn" id="replayTourBtn">🎓 Replay Tour</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">Save Export / Import</div>
+      <textarea class="save-textarea" id="saveCodeBox" placeholder="Click Export to generate a backup code, or paste a code here and click Import..."></textarea>
+      <div class="settings-btn-row">
+        <button class="btn-ghost" id="exportSaveBtn">Export Save</button>
+        <button class="btn-primary-gold" id="importSaveBtn">Import Code</button>
+      </div>
+    </div>
+    <div class="settings-section" style="border-color:#fecaca;background:#fef2f2;">
+      <div class="settings-section-title" style="color:#991b1b;">Danger Zone</div>
+      <div class="settings-row">
+        <span style="color:#7f1d1d;">Wipe all islands, stickers &amp; streak</span>
+        <button class="btn-danger" id="settingsResetBtn">Reset All Save</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="settingsCloseBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button class="adcap-fab" id="adcapFab" aria-label="Open Game Menu">
+  <span>≡</span>
+  <span class="adcap-fab-bang hidden" id="adcapFabBang">!</span>
+</button>
+
+<div class="adcap-menu-overlay hidden" id="adcapMenuOverlay" role="dialog" aria-label="Game Menu">
+  <button class="adcap-menu-item" data-menu-action="tab-businesses"><span class="adcap-menu-dot"></span><span>Shop &amp; Businesses</span></button>
+  <button class="adcap-menu-item" data-menu-action="tab-bantay"><span class="adcap-menu-dot" id="mDotBantay"></span><span>Bantay (Managers)</span></button>
+  <button class="adcap-menu-item" data-menu-action="tab-stickers"><span class="adcap-menu-dot" id="mDotStickers"></span><span>Stickers</span></button>
+  <button class="adcap-menu-item" data-menu-action="tab-upgrades"><span class="adcap-menu-dot" id="mDotUpgrades"></span><span>Puhunan &amp; Upgrades</span></button>
+  <button class="adcap-menu-item" data-menu-action="tab-trophies"><span class="adcap-menu-dot"></span><span>Tropeo &amp; Stats</span></button>
+  <button class="adcap-menu-item" data-menu-action="streak"><span class="adcap-menu-dot" id="mDotStreak"></span><span>Daily Streak</span></button>
+  <button class="adcap-menu-item" data-menu-action="music"><span class="adcap-menu-dot"></span><span id="mMusicLabel">Music: On</span></button>
+  <button class="adcap-menu-item" data-menu-action="settings"><span class="adcap-menu-dot"></span><span>Settings &amp; Backup</span></button>
+  <button class="adcap-menu-close" id="adcapMenuClose" aria-label="Close Menu">✕</button>
+</div>
+
+
+<div class="floating-islands" id="floatingIslands" aria-label="Switch Island">
+  <div class="fi-label">Islands</div>
+  <div class="fi-row">
+    <button class="fi-arrow" id="fiPrevBtn" title="Previous Island" aria-label="Previous Island">◀</button>
+    <div class="fi-current" id="fiCurrentLabel">🏙️ Luzon · Urban Scale</div>
+    <button class="fi-arrow" id="fiNextBtn" title="Next Island" aria-label="Next Island">▶</button>
+  </div>
+  <div class="fi-sub hidden" id="fiSubTimer">2d 14h</div>
+</div>
+
+
+<div class="right-fab-stack" id="rightFabStack">
+  <button class="streak-circle-btn" id="streakBtn" title="Daily Balik-Tindahan login streak">
+    <span class="syn-ico">🔥</span>
+    <span class="syn-val" id="streakBtnText">Day 1</span>
+    <span class="syn-lbl">Streak</span>
+    <span class="streak-dot" id="streakDot" style="display:none"></span>
+  </button>
+  <button class="buy-circle-btn" id="buyModeTag" title="Tap to cycle Buy quantity (×1 / ×10 / Max)" aria-label="Cycle Buy Quantity">
+    <span class="syn-ico">🛒</span>
+    <span class="syn-val" id="buyModeTagVal">×1</span>
+    <span class="syn-lbl">Buy</span>
+  </button>
+  <div class="synergy-pill" id="synergyPill" role="button" tabindex="0" title="Open Global Trade Hub">
+    <span class="syn-ico" id="synIco">🌐</span>
+    <span class="syn-val" id="synVal">+0%</span>
+    <span class="syn-lbl" id="synLbl">Trade</span>
+  </div>
+  <button class="rush-circle-btn" id="rushBtn" title="Merienda Rush (2×)">
+    <span class="syn-ico" id="rushIco">🔥</span>
+    <span class="syn-val" id="rushVal">2×</span>
+    <span class="syn-lbl" id="rushLbl">Rush</span>
+  </button>
+  <div class="rstack-divider"></div>
+  <button class="nav-circle-btn" id="rcPuhunan" data-rc-tab="upgrades" title="Puhunan & Upgrades">
+    <span class="syn-ico">✨</span>
+    <span class="syn-lbl">Puhunan</span>
+    <span class="rc-dot hidden" id="rcDotUpgrades"></span>
+  </button>
+  <button class="nav-circle-btn" id="rcBantay" data-rc-tab="bantay" title="Bantay (Managers)">
+    <span class="syn-ico">🤝</span>
+    <span class="syn-lbl">Bantay</span>
+    <span class="rc-dot hidden" id="rcDotBantay"></span>
+  </button>
+  <button class="nav-circle-btn active" id="rcShop" data-rc-tab="businesses" title="Shop & Businesses">
+    <span class="syn-ico">🏪</span>
+    <span class="syn-lbl">Shop</span>
+  </button>
+</div>
+
+<script src="game.js?v=20261229-7"></script>
+
+
+
+
+
+</body>
+</html>
